@@ -448,6 +448,9 @@ footer p {
 .tl-org { display: block; color: var(--chrome); }
 .tl-date { display: block; font-size: .9rem; color: var(--amber); }
 .tl-item p { margin: 8px 0 0; color: var(--muted); }
+.tl-item ul { margin: 10px 0 0; padding-left: 1.1rem; color: var(--muted); }
+.tl-item li { margin-bottom: 6px; }
+.tl-item li::marker { color: var(--magenta); }
 
 .skill-group h2, .skill-group h3 {
     font-family: var(--display);
