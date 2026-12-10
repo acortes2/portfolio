@@ -308,7 +308,7 @@ footer{
     transition: all 300ms;
 }
 
-.card h2{
+.card h3{
     font-size: 20px;
     font-weight: 400;
     margin-top: 20px;
@@ -459,10 +459,10 @@ footer{
     border-radius: 50%;
     background: #FFFFFF;
 }
-.tl-item h4 { margin: 0 0 4px; font-size: 1.15rem; }
+.tl-item h2, .tl-item h3 { margin: 0 0 4px; font-size: 1.15rem; }
 .tl-org, .tl-date { display: block; font-size: .95rem; opacity: .85; }
 .tl-item p { margin: 8px 0 0; line-height: 1.6; }
-.skill-group h4 { margin: 24px 0 10px; font-size: 1.15rem; }
+.skill-group h2, .skill-group h3 { margin: 24px 0 10px; font-size: 1.15rem; }
 .chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .chips li {
     border: 1px solid rgba(255, 255, 255, .7);
@@ -470,3 +470,9 @@ footer{
     padding: 6px 14px;
     font-size: .95rem;
 }
+
+/* Jerarquía de títulos para SEO sin cambiar el aspecto */
+.t-proyectos { font-size: 1.17em; margin: 1em 0; }
+.typed-line { font-size: 1.5em; font-weight: bold; margin: .83em 0; min-height: 1.2em; }
+.tittle .site-name { font-size: 2em; font-weight: bold; margin: .67em 0; }
+footer p { font-size: 1.17em; font-weight: bold; margin: 1em 0; }
