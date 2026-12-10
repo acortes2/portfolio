@@ -340,6 +340,9 @@ header {
     transition: background-color .2s, color .2s;
 }
 
+.contact-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.contact-links .card-link { margin-top: 0; }
+
 .card-link:hover {
     background-color: var(--magenta);
     color: var(--void);
