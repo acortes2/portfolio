@@ -1,10 +1,10 @@
 /* Efecto escritura */
 const typed = new Typed('.typed', {
     strings: [
-        'Developer Web', 
-        'DevOps',
-        'Digital Designer',
-        'Digital Advertising'
+        'Middleware Engineer',
+        'DevSecOps',
+        'Cloud: AWS y Azure',
+        'Kubernetes y OpenShift'
     ],
 
     typeSpeed: 100, // Velocidad en mlisegundos para poner una letra,
