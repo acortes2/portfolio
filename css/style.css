@@ -326,6 +326,25 @@ header {
 
 .card hr { display: none; }
 
+.card-link {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 6px 16px;
+    font-family: var(--display);
+    font-size: .8rem;
+    letter-spacing: .08em;
+    color: var(--magenta);
+    text-decoration: none;
+    border: 1px solid var(--magenta);
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+    transition: background-color .2s, color .2s;
+}
+
+.card-link:hover {
+    background-color: var(--magenta);
+    color: var(--void);
+}
+
 /* Redes */
 .icons {
     display: flex;
