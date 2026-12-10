@@ -1,11 +1,14 @@
 /* Efecto escritura */
-const typed = new Typed('.typed', {
-    strings: [
-        'Middleware Engineer',
-        'DevSecOps',
-        'Cloud: AWS, Azure y GCP',
-        'Kubernetes y OpenShift'
-    ],
+const typedEl = document.querySelector('.typed');
+const defaultStrings = [
+    'Middleware Engineer',
+    'DevSecOps',
+    'Cloud: AWS, Azure y GCP',
+    'Kubernetes',
+    'OpenShift'
+];
+const typed = typedEl && new Typed('.typed', {
+    strings: (typedEl && typedEl.dataset.strings) ? JSON.parse(typedEl.dataset.strings) : defaultStrings,
 
     typeSpeed: 100, // Velocidad en mlisegundos para poner una letra,
 	startDelay: 300, // Tiempo de retraso en iniciar la animacion. Aplica tambien cuando termina y vuelve a iniciar,

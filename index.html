@@ -6,6 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Portafolio de Alejandro Cortes, ingeniero de middleware y DevSecOps en Bogotá. Kubernetes, OpenShift, Docker, AWS, Azure, Google Cloud y ciberseguridad.">
     <meta name="author" content="Alejandro Cortes">
+    <link rel="alternate" hreflang="es" href="https://acortes2.github.io/portfolio/">
+    <link rel="alternate" hreflang="en" href="https://acortes2.github.io/portfolio/en/">
+    <link rel="alternate" hreflang="x-default" href="https://acortes2.github.io/portfolio/">
     <link rel="canonical" href="https://acortes2.github.io/portfolio/">
     <meta property="og:type" content="profile">
     <meta property="og:locale" content="es_CO">
@@ -47,6 +50,8 @@
                 <li><a href="content/experiencia.html">Experiencia</a></li>
                 <li><a href="content/formacion.html">Formación</a></li>
                 <li><a href="content/contacto.html">Contacto</a></li>
+                <li><a href="blog/index.html">Blog</a></li>
+                <li><a class="lang-switch" href="en/index.html" hreflang="en" lang="en">EN</a></li>
             </ul>
         </nav>
     </header>
@@ -69,6 +74,13 @@
 
     <div class="text-aleatorio">
         <p class="typed-line"><span class="typed"></span></p>
+        <div class="cta">
+            <span class="availability"><span class="dot" aria-hidden="true"></span>Disponible para nuevos proyectos y oportunidades</span>
+            <div class="cta-buttons">
+                <a class="btn btn-primary" href="cv/Alejandro-Cortes-CV.pdf" download>Descargar CV</a>
+                <a class="btn" href="content/contacto.html">Hablemos</a>
+            </div>
+        </div>
             
     </div>
 
@@ -97,7 +109,8 @@
             <img loading="lazy" alt="Migración de contenedores de Azure a AWS" src="img/azure-aws.jpg">
         </div>
         <h3>Migración de contenedores de Azure a AWS</h3>
-        <p>Migración de 180 sitios web y aplicaciones en contenedores desde Azure hacia AWS, sobre Amazon EKS y con las imágenes en Amazon ECR. Cada servicio se trasladó y probó por separado antes de pasar a producción, manteniendo la disponibilidad y aprovechando el escalado de Kubernetes.</p>
+        <p>Migración de 180 sitios web y aplicaciones en contenedores desde Azure hacia AWS, sobre Amazon EKS y con las imágenes en Amazon ECR. Cada servicio se trasladó y probó por separado antes de pasar a producción. En la arquitectura híbrida, con bases de datos en OCI, resolvimos la latencia acercando el punto de interconexión entre nubes.</p>
+        <a class="card-link" href="blog/migracion-azure-aws.html">Leer el caso</a>
         <hr>
     </div>
 
@@ -143,6 +156,25 @@
         </div>
         <h3>Dashboards de monitoreo y alertas</h3>
         <p>Tableros que reúnen en un solo lugar la identidad y los accesos de los usuarios, el tráfico y los eventos de Cloudflare y el análisis de riesgos de la plataforma. Cuando algo se sale de lo normal, el sistema envía notificaciones para reaccionar a tiempo.</p>
+        <hr>
+    </div>
+
+    <div class="card">
+        <div class="cover__card">
+            <img loading="lazy" alt="Actualización de imágenes Docker con IA" src="img/ia-docker-neon.jpg">
+        </div>
+        <h3>Actualización de imágenes Docker con IA (en curso)</h3>
+        <p>Prueba de concepto para mantener las plantillas Docker con un asistente de IA: pido el cambio en lenguaje natural, por ejemplo subir la versión de PHP, y la IA edita el Dockerfile y abre un pull request. Tras mi revisión, GitHub Actions construye, escanea y sube la imagen versionada a Amazon ECR. El despliegue sigue siendo manual.</p>
+        <a class="card-link" href="blog/imagenes-docker-con-ia.html">Leer el artículo</a>
+        <hr>
+    </div>
+
+    <div class="card">
+        <div class="cover__card">
+            <img loading="lazy" alt="Gestión de identidades con Microsoft" src="img/identidad-neon.jpg">
+        </div>
+        <h3>Gestión de identidades y doble factor con Microsoft</h3>
+        <p>Administración de identidades y accesos con Microsoft, sobre directorio activo y Entra ID, con autenticación de doble factor (2FA) para proteger las cuentas. Cada persona accede solo a lo que necesita y los accesos quedan visibles en los dashboards de monitoreo.</p>
         <hr>
     </div>
 
@@ -232,7 +264,7 @@
 
     <div class="btn-float">
     
-        <a href="https://wa.link/v6fcn7" target="_blank" rel="noopener noreferrer"><img alt="Escríbeme por WhatsApp" src="img/mensaje-de-telefono.png"></a>
+        <a class="wa-float" href="https://wa.link/v6fcn7" target="_blank" rel="noopener noreferrer" aria-label="Escríbeme por WhatsApp"><i class="ri-whatsapp-line" aria-hidden="true"></i></a>
 
     
     </div>

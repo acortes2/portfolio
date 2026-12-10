@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Prueba de concepto en la que un asistente de IA edita los Dockerfile y abre pull requests, y GitHub Actions construye, escanea y sube la imagen a Amazon ECR.">
+    <meta name="author" content="Alejandro Cortes">
+    <link rel="canonical" href="https://acortes2.github.io/portfolio/blog/imagenes-docker-con-ia.html">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:site_name" content="Alejandro Cortes">
+    <meta property="og:title" content="Del pedido en lenguaje natural a la imagen en ECR: plantillas Docker mantenidas con IA | Alejandro Cortes">
+    <meta property="og:description" content="Prueba de concepto en la que un asistente de IA edita los Dockerfile y abre pull requests, y GitHub Actions construye, escanea y sube la imagen a Amazon ECR.">
+    <meta property="og:url" content="https://acortes2.github.io/portfolio/blog/imagenes-docker-con-ia.html">
+    <meta property="og:image" content="https://acortes2.github.io/portfolio/img/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@cortfor">
+    <title>Del pedido en lenguaje natural a la imagen en ECR: plantillas Docker mantenidas con IA | Alejandro Cortes</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png"/>
+    <link rel="apple-touch-icon" href="../img/apple-touch-icon.png"/>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+</head>
+<body>
+ <div class="content">
+    <header>
+        <a href="../index.html"><img alt="Alejandro Cortes, inicio" class="logo" src="../img/logo.png"></a>
+        <button id="abrir" class="abrir-menu" aria-label="Abrir menú"><i class="bi bi-list"></i></button>
+        <nav class="nav" id="nav">
+            <button class="cerrar-menu" id="cerrar" aria-label="Cerrar menú"><i class="bi bi-x"></i></button>
+            <ul class="nav-list">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../content/skills.html">Skills</a></li>
+                <li><a href="../content/experiencia.html">Experiencia</a></li>
+                <li><a href="../content/formacion.html">Formación</a></li>
+                <li><a href="../content/contacto.html">Contacto</a></li>
+                <li><a href="index.html">Blog</a></li>
+                <li><a class="lang-switch" href="../en/index.html" hreflang="en" lang="en">EN</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="article">
+        <p class="article-meta"><a href="index.html">Blog</a> · Diciembre de 2026</p>
+        <h1>Del pedido en lenguaje natural a la imagen en ECR: plantillas Docker mantenidas con IA</h1>
+<p>Mantener al día varias plantillas Docker es un trabajo repetitivo: subir la versión de PHP, agregar una extensión, cambiar un paquete del sistema. Estoy probando un flujo en el que un asistente de IA hace ese trabajo mecánico y yo me quedo con lo importante, que es revisar y decidir. Es una prueba de concepto en curso, y esto es lo que he aprendido hasta ahora.</p>
+<h2>El flujo completo</h2>
+<ul>
+<li><strong>Pido el cambio en lenguaje natural</strong>, por ejemplo: "actualiza PHP a 8.4 en la plantilla de WordPress".</li>
+<li><strong>La IA edita el Dockerfile</strong> en el repositorio de esa plantilla y <strong>abre un pull request</strong> con el cambio.</li>
+<li><strong>Reviso y fusiono.</strong> Nada llega a la rama principal sin una revisión humana.</li>
+<li><strong>Creo una etiqueta de versión</strong>, como <code>v1.2.0</code>, que dispara el workflow de GitHub Actions.</li>
+<li><strong>GitHub Actions construye la imagen</strong>, la escanea y, si no hay vulnerabilidades críticas, <strong>la sube a Amazon ECR</strong> con esa etiqueta.</li>
+<li><strong>El despliegue lo hago yo</strong> en Kubernetes, cuando decido que es el momento.</li>
+</ul>
+<h2>Un repositorio por plantilla</h2>
+<p>Cada tipo de desarrollo, como WordPress o Joomla, tiene su propio repositorio, con una carpeta que guarda el Dockerfile, el entrypoint y el script de construcción. Así cada plantilla se versiona por separado y un cambio en una no arriesga a las demás.</p>
+<h2>Seguridad antes que velocidad</h2>
+<p>Darle a una IA la capacidad de cambiar código exige poner límites claros:</p>
+<ul>
+<li><strong>La IA solo propone.</strong> Abre pull requests, pero la rama principal está protegida y exige aprobación.</li>
+<li><strong>Sin llaves guardadas.</strong> GitHub Actions entra a AWS con OIDC y un rol temporal, sin credenciales en el repositorio.</li>
+<li><strong>Permisos mínimos.</strong> El rol solo puede subir imágenes a su repositorio de ECR. No puede tocar servidores ni el clúster.</li>
+<li><strong>Escaneo obligatorio</strong> de cada imagen antes de publicarla, y etiquetas inmutables en ECR para que una versión nunca se sobrescriba.</li>
+<li><strong>Imágenes sin secretos.</strong> Las credenciales de las aplicaciones siguen viviendo en los secretos de Kubernetes.</li>
+</ul>
+<h2>Por qué el despliegue sigue siendo manual</h2>
+<p>Automatizar la construcción ahorra tiempo sin aumentar el riesgo: una imagen nueva en el registro no afecta a nadie hasta que alguien la despliega. Dejar el despliegue en manos humanas mantiene el control donde más importa, mientras el flujo demuestra que funciona.</p>
+<h2>Lo que sigue</h2>
+<p>El siguiente paso es aplicar el mismo flujo a todas las plantillas y medir cuánto tiempo ahorra frente al proceso manual. Si los números acompañan, la IA pasará de experimento a herramienta del día a día del equipo.</p>
+        <p class="article-back"><a class="card-link" href="index.html">Volver al blog</a></p>
+    </main>
+
+ </div>
+    <div class="icons">
+        <a href="https://www.instagram.com/alejoc_dev/" target="_blank" rel="noopener noreferrer" class="icon icon--instagram" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+        <a href="https://twitter.com/cortfor" target="_blank" rel="noopener noreferrer" class="icon icon--twitter" aria-label="X"><i class="ri-twitter-line"></i></a>
+        <a href="https://www.linkedin.com/in/alejandro-cortes-0bb35810b/" target="_blank" rel="noopener noreferrer" class="icon icon--linkedin" aria-label="LinkedIn"><i class="ri-linkedin-line"></i></a>
+        <a href="https://github.com/acortes2" target="_blank" rel="noopener noreferrer" class="icon icon--github" aria-label="GitHub"><i class="ri-github-line"></i></a>
+    </div>
+    <div class="btn-float">
+        <a class="wa-float" href="https://wa.link/v6fcn7" target="_blank" rel="noopener noreferrer" aria-label="Escríbeme por WhatsApp"><i class="ri-whatsapp-line" aria-hidden="true"></i></a>
+    </div>
+<footer>
+    <p>© 2026 Alejandro Cortes</p>
+</footer>
+<script src="../js/script.js"></script>
+</body>
+</html>
