@@ -1,8 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://acortes2.github.io/portfolio/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://acortes2.github.io/portfolio/content/skills.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://acortes2.github.io/portfolio/content/experiencia.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://acortes2.github.io/portfolio/content/formacion.html</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://acortes2.github.io/portfolio/content/contacto.html</loc><lastmod>2026-12-09</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://acortes2.github.io/portfolio/</loc><xhtml:link rel="alternate" hreflang="es" href="https://acortes2.github.io/portfolio/"/><xhtml:link rel="alternate" hreflang="en" href="https://acortes2.github.io/portfolio/en/"/><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://acortes2.github.io/portfolio/en/</loc><xhtml:link rel="alternate" hreflang="es" href="https://acortes2.github.io/portfolio/"/><xhtml:link rel="alternate" hreflang="en" href="https://acortes2.github.io/portfolio/en/"/><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://acortes2.github.io/portfolio/content/skills.html</loc><xhtml:link rel="alternate" hreflang="es" href="https://acortes2.github.io/portfolio/content/skills.html"/><xhtml:link rel="alternate" hreflang="en" href="https://acortes2.github.io/portfolio/en/content/skills.html"/><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://acortes2.github.io/portfolio/en/content/skills.html</loc><xhtml:link rel="alternate" hreflang="es" href="https://acortes2.github.io/portfolio/content/skills.html"/><xhtml:link rel="alternate" hreflang="en" href="https://acortes2.github.io/portfolio/en/content/skills.html"/><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://acortes2.github.io/portfolio/content/experiencia.html</loc><xhtml:link rel="alternate" hreflang="es" href="https://acortes2.github.io/portfolio/content/experiencia.html"/><xhtml:link rel="alternate" hreflang="en" href="https://acortes2.github.io/portfolio/en/content/experiencia.html"/><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://acortes2.github.io/portfolio/en/content/experiencia.html</loc><xhtml:link rel="alternate" hreflang="es" href="https://acortes2.github.io/portfolio/content/experiencia.html"/><xhtml:link rel="alternate" hreflang="en" href="https://acortes2.github.io/portfolio/en/content/experiencia.html"/><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://acortes2.github.io/portfolio/content/formacion.html</loc><xhtml:link rel="alternate" hreflang="es" href="https://acortes2.github.io/portfolio/content/formacion.html"/><xhtml:link rel="alternate" hreflang="en" href="https://acortes2.github.io/portfolio/en/content/formacion.html"/><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://acortes2.github.io/portfolio/en/content/formacion.html</loc><xhtml:link rel="alternate" hreflang="es" href="https://acortes2.github.io/portfolio/content/formacion.html"/><xhtml:link rel="alternate" hreflang="en" href="https://acortes2.github.io/portfolio/en/content/formacion.html"/><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://acortes2.github.io/portfolio/content/contacto.html</loc><xhtml:link rel="alternate" hreflang="es" href="https://acortes2.github.io/portfolio/content/contacto.html"/><xhtml:link rel="alternate" hreflang="en" href="https://acortes2.github.io/portfolio/en/content/contacto.html"/><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://acortes2.github.io/portfolio/en/content/contacto.html</loc><xhtml:link rel="alternate" hreflang="es" href="https://acortes2.github.io/portfolio/content/contacto.html"/><xhtml:link rel="alternate" hreflang="en" href="https://acortes2.github.io/portfolio/en/content/contacto.html"/><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://acortes2.github.io/portfolio/blog/index.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://acortes2.github.io/portfolio/blog/imagenes-docker-con-ia.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://acortes2.github.io/portfolio/blog/migracion-azure-aws.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://acortes2.github.io/portfolio/blog/plantillas-docker-cms.html</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://acortes2.github.io/portfolio/blog/seguridad-contenedores.html</loc><lastmod>2026-12-09</lastmod></url>
 </urlset>

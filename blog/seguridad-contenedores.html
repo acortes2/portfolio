@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Prácticas DevSecOps que aplico en plataformas de contenedores: secretos fuera de la imagen, permisos mínimos, escaneo de vulnerabilidades y parchado continuo.">
+    <meta name="author" content="Alejandro Cortes">
+    <link rel="canonical" href="https://acortes2.github.io/portfolio/blog/seguridad-contenedores.html">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:site_name" content="Alejandro Cortes">
+    <meta property="og:title" content="Imágenes sin secretos y parches al día: seguridad práctica en contenedores | Alejandro Cortes">
+    <meta property="og:description" content="Prácticas DevSecOps que aplico en plataformas de contenedores: secretos fuera de la imagen, permisos mínimos, escaneo de vulnerabilidades y parchado continuo.">
+    <meta property="og:url" content="https://acortes2.github.io/portfolio/blog/seguridad-contenedores.html">
+    <meta property="og:image" content="https://acortes2.github.io/portfolio/img/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@cortfor">
+    <title>Imágenes sin secretos y parches al día: seguridad práctica en contenedores | Alejandro Cortes</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png"/>
+    <link rel="apple-touch-icon" href="../img/apple-touch-icon.png"/>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+</head>
+<body>
+ <div class="content">
+    <header>
+        <a href="../index.html"><img alt="Alejandro Cortes, inicio" class="logo" src="../img/logo.png"></a>
+        <button id="abrir" class="abrir-menu" aria-label="Abrir menú"><i class="bi bi-list"></i></button>
+        <nav class="nav" id="nav">
+            <button class="cerrar-menu" id="cerrar" aria-label="Cerrar menú"><i class="bi bi-x"></i></button>
+            <ul class="nav-list">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../content/skills.html">Skills</a></li>
+                <li><a href="../content/experiencia.html">Experiencia</a></li>
+                <li><a href="../content/formacion.html">Formación</a></li>
+                <li><a href="../content/contacto.html">Contacto</a></li>
+                <li><a href="index.html">Blog</a></li>
+                <li><a class="lang-switch" href="../en/index.html" hreflang="en" lang="en">EN</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="article">
+        <p class="article-meta"><a href="index.html">Blog</a> · Diciembre de 2026</p>
+        <h1>Imágenes sin secretos y parches al día: seguridad práctica en contenedores</h1>
+<p>La mayoría de los incidentes en plataformas de contenedores no vienen de ataques sofisticados, sino de descuidos repetidos: una contraseña dentro de una imagen, un permiso de más o una versión vieja que nadie actualizó. Estas son las prácticas que más resultado me han dado.</p>
+<h2>1. Ningún secreto en la imagen</h2>
+<p>Las credenciales viven en los secretos de Kubernetes y se inyectan al arrancar. La imagen se puede compartir, escanear y guardar en un registro sin exponer nada.</p>
+<h2>2. Permisos mínimos en todas partes</h2>
+<p>Cada pieza recibe solo el permiso que necesita. Un pipeline que construye imágenes solo puede subir a su repositorio de imágenes, no tocar servidores. Y en lugar de llaves de acceso guardadas, el pipeline se autentica con identidades temporales mediante OIDC.</p>
+<h2>3. Escanear antes de publicar</h2>
+<p>Cada imagen se escanea en el pipeline con una herramienta como Trivy, y si aparece una vulnerabilidad crítica, el despliegue se detiene. Es mucho más barato frenar una imagen que limpiar un incidente.</p>
+<h2>4. Versiones fijas</h2>
+<p>Imágenes base y dependencias con versión exacta, y acciones de terceros fijadas. Lo que no está fijado puede cambiar sin aviso, y lo que cambia sin aviso es imposible de auditar.</p>
+<h2>5. Parchar como rutina</h2>
+<p>El parchado no es un evento, es un proceso: revisar las vulnerabilidades publicadas, probar la actualización y reconstruir las imágenes con las versiones corregidas. Con plantillas compartidas, un parche se aplica una vez y llega a todos los sitios.</p>
+<h2>6. Ver lo que pasa</h2>
+<p>Nada de esto sirve sin visibilidad. Un dashboard que reúna accesos, tráfico, eventos del firewall y alertas permite reaccionar a tiempo cuando algo se sale de lo normal.</p>
+        <p class="article-back"><a class="card-link" href="index.html">Volver al blog</a></p>
+    </main>
+
+ </div>
+    <div class="icons">
+        <a href="https://www.instagram.com/alejoc_dev/" target="_blank" rel="noopener noreferrer" class="icon icon--instagram" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+        <a href="https://twitter.com/cortfor" target="_blank" rel="noopener noreferrer" class="icon icon--twitter" aria-label="X"><i class="ri-twitter-line"></i></a>
+        <a href="https://www.linkedin.com/in/alejandro-cortes-0bb35810b/" target="_blank" rel="noopener noreferrer" class="icon icon--linkedin" aria-label="LinkedIn"><i class="ri-linkedin-line"></i></a>
+        <a href="https://github.com/acortes2" target="_blank" rel="noopener noreferrer" class="icon icon--github" aria-label="GitHub"><i class="ri-github-line"></i></a>
+    </div>
+    <div class="btn-float">
+        <a class="wa-float" href="https://wa.link/v6fcn7" target="_blank" rel="noopener noreferrer" aria-label="Escríbeme por WhatsApp"><i class="ri-whatsapp-line" aria-hidden="true"></i></a>
+    </div>
+<footer>
+    <p>© 2026 Alejandro Cortes</p>
+</footer>
+<script src="../js/script.js"></script>
+</body>
+</html>

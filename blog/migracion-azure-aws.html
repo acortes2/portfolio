@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lecciones de migrar 180 sitios de Azure a Amazon EKS y ECR: migración por etapas y arquitectura híbrida con bases de datos en OCI, regiones y latencia.">
+    <meta name="author" content="Alejandro Cortes">
+    <link rel="canonical" href="https://acortes2.github.io/portfolio/blog/migracion-azure-aws.html">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:site_name" content="Alejandro Cortes">
+    <meta property="og:title" content="Migrar sitios en contenedores de Azure a AWS sin apagar ninguno | Alejandro Cortes">
+    <meta property="og:description" content="Lecciones de migrar 180 sitios de Azure a Amazon EKS y ECR: migración por etapas y arquitectura híbrida con bases de datos en OCI, regiones y latencia.">
+    <meta property="og:url" content="https://acortes2.github.io/portfolio/blog/migracion-azure-aws.html">
+    <meta property="og:image" content="https://acortes2.github.io/portfolio/img/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@cortfor">
+    <title>Migrar sitios en contenedores de Azure a AWS sin apagar ninguno | Alejandro Cortes</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png"/>
+    <link rel="apple-touch-icon" href="../img/apple-touch-icon.png"/>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+</head>
+<body>
+ <div class="content">
+    <header>
+        <a href="../index.html"><img alt="Alejandro Cortes, inicio" class="logo" src="../img/logo.png"></a>
+        <button id="abrir" class="abrir-menu" aria-label="Abrir menú"><i class="bi bi-list"></i></button>
+        <nav class="nav" id="nav">
+            <button class="cerrar-menu" id="cerrar" aria-label="Cerrar menú"><i class="bi bi-x"></i></button>
+            <ul class="nav-list">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../content/skills.html">Skills</a></li>
+                <li><a href="../content/experiencia.html">Experiencia</a></li>
+                <li><a href="../content/formacion.html">Formación</a></li>
+                <li><a href="../content/contacto.html">Contacto</a></li>
+                <li><a href="index.html">Blog</a></li>
+                <li><a class="lang-switch" href="../en/index.html" hreflang="en" lang="en">EN</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="article">
+        <p class="article-meta"><a href="index.html">Blog</a> · Diciembre de 2026</p>
+        <h1>Migrar sitios en contenedores de Azure a AWS sin apagar ninguno</h1>
+<p>Mover 180 sitios web y aplicaciones de una nube a otra suena a un gran apagón de fin de semana. No tiene por qué serlo. La migración que hicimos de Azure a AWS se trató como muchas migraciones pequeñas, no como una grande.</p>
+<h2>Destino: EKS y ECR</h2>
+<p>Los sitios ya corrían en contenedores, así que el destino natural fue Amazon EKS para orquestarlos y Amazon ECR como registro de imágenes. Al no cambiar la forma de empaquetar las aplicaciones, el trabajo se concentró en la plataforma, la red y los datos, no en reescribir código.</p>
+<h2>Uno por uno, y probado antes de producción</h2>
+<p>Cada sitio se trasladó por separado y se probó en el nuevo entorno antes de recibir tráfico real. Ese ritmo parece lento, pero reduce el riesgo a un solo servicio a la vez, deja claro qué falló cuando algo falla y permite volver atrás sin afectar a los demás.</p>
+<h2>Arquitectura híbrida: la distancia también es arquitectura</h2>
+<p>Cuando un sistema reparte sus piezas entre varias nubes, no basta con que las piezas funcionen: hay que saber dónde está cada una. La región, la ubicación física de la interconexión y la latencia entre ellas son decisiones de arquitectura, no detalles de red.</p>
+<p>Lo aprendimos durante esta migración. Las aplicaciones pasaban a AWS, pero las bases de datos seguían en Oracle Cloud (OCI), unidas por un enlace de interconexión de un proveedor externo. Sobre el papel todo estaba conectado. En la práctica, el punto físico donde ese proveedor hacía el peering quedaba lejos de las dos regiones, así que cada consulta viajaba una distancia mucho mayor de la necesaria y la latencia se disparó.</p>
+<p>La solución no estuvo en el código ni en los servidores, sino en la geografía: el proveedor de la interconexión trasladó su elemento físico de peering a una ubicación cercana a ambas regiones. Con el camino más corto, la latencia bajó y las aplicaciones volvieron a responder como antes.</p>
+<p>La lección para cualquier arquitectura multinube:</p>
+<ul>
+<li><strong>Elige regiones cercanas entre sí</strong> para las piezas que conversan con frecuencia, sobre todo aplicaciones y bases de datos.</li>
+<li><strong>Pregunta dónde está físicamente la interconexión</strong>, no solo qué ancho de banda ofrece. Un enlace rápido pero lejano sigue siendo lento.</li>
+<li><strong>Mide la latencia entre nubes antes de migrar</strong> y vuelve a medirla después, para detectar el problema antes que los usuarios.</li>
+<li><strong>Acerca los datos a quien los consume</strong>, o el cómputo a los datos, cuando la distancia no se pueda reducir.</li>
+</ul>
+<h2>Lo que conviene preparar antes</h2>
+<ul>
+<li><strong>Inventario completo</strong> de sitios, dependencias, bases de datos, dominios y certificados, incluyendo en qué nube y región está cada uno.</li>
+<li><strong>Imágenes reproducibles</strong> y versionadas, para desplegar lo mismo que ya funcionaba.</li>
+<li><strong>Secretos fuera de las imágenes</strong>, para recrearlos en el nuevo clúster sin reconstruir nada.</li>
+<li><strong>Un punto de control para el tráfico</strong>, como un balanceador o Cloudflare delante de los sitios, para cambiar de origen sin que el usuario lo note.</li>
+</ul>
+<h2>El resultado</h2>
+<p>Los sitios quedaron en una plataforma que escala sola con Kubernetes, con imágenes centralizadas en ECR y con el mismo proceso de despliegue para todos. Y lo más importante para los usuarios: no se enteraron de la migración.</p>
+        <p class="article-back"><a class="card-link" href="index.html">Volver al blog</a></p>
+    </main>
+
+ </div>
+    <div class="icons">
+        <a href="https://www.instagram.com/alejoc_dev/" target="_blank" rel="noopener noreferrer" class="icon icon--instagram" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+        <a href="https://twitter.com/cortfor" target="_blank" rel="noopener noreferrer" class="icon icon--twitter" aria-label="X"><i class="ri-twitter-line"></i></a>
+        <a href="https://www.linkedin.com/in/alejandro-cortes-0bb35810b/" target="_blank" rel="noopener noreferrer" class="icon icon--linkedin" aria-label="LinkedIn"><i class="ri-linkedin-line"></i></a>
+        <a href="https://github.com/acortes2" target="_blank" rel="noopener noreferrer" class="icon icon--github" aria-label="GitHub"><i class="ri-github-line"></i></a>
+    </div>
+    <div class="btn-float">
+        <a class="wa-float" href="https://wa.link/v6fcn7" target="_blank" rel="noopener noreferrer" aria-label="Escríbeme por WhatsApp"><i class="ri-whatsapp-line" aria-hidden="true"></i></a>
+    </div>
+<footer>
+    <p>© 2026 Alejandro Cortes</p>
+</footer>
+<script src="../js/script.js"></script>
+</body>
+</html>

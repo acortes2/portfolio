@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Notas técnicas de Alejandro Cortes sobre migraciones a la nube, plantillas Docker y seguridad en contenedores.">
+    <meta name="author" content="Alejandro Cortes">
+    <link rel="canonical" href="https://acortes2.github.io/portfolio/blog/index.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:site_name" content="Alejandro Cortes">
+    <meta property="og:title" content="Blog técnico: nube, contenedores y DevSecOps | Alejandro Cortes">
+    <meta property="og:description" content="Notas técnicas de Alejandro Cortes sobre migraciones a la nube, plantillas Docker y seguridad en contenedores.">
+    <meta property="og:url" content="https://acortes2.github.io/portfolio/blog/index.html">
+    <meta property="og:image" content="https://acortes2.github.io/portfolio/img/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@cortfor">
+    <title>Blog técnico: nube, contenedores y DevSecOps | Alejandro Cortes</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png"/>
+    <link rel="apple-touch-icon" href="../img/apple-touch-icon.png"/>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+</head>
+<body>
+ <div class="content">
+    <header>
+        <a href="../index.html"><img alt="Alejandro Cortes, inicio" class="logo" src="../img/logo.png"></a>
+        <button id="abrir" class="abrir-menu" aria-label="Abrir menú"><i class="bi bi-list"></i></button>
+        <nav class="nav" id="nav">
+            <button class="cerrar-menu" id="cerrar" aria-label="Cerrar menú"><i class="bi bi-x"></i></button>
+            <ul class="nav-list">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="../content/skills.html">Skills</a></li>
+                <li><a href="../content/experiencia.html">Experiencia</a></li>
+                <li><a href="../content/formacion.html">Formación</a></li>
+                <li><a href="../content/contacto.html">Contacto</a></li>
+                <li><a href="index.html">Blog</a></li>
+                <li><a class="lang-switch" href="../en/index.html" hreflang="en" lang="en">EN</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="blog">
+        <h1 class="t-proyectos">BLOG</h1>
+        <p class="blog-intro">Notas sobre lo que he aprendido migrando, desplegando y asegurando sitios en la nube.</p>
+        <article class="post-card">
+            <p class="article-meta">Diciembre de 2026</p>
+            <h2><a href="imagenes-docker-con-ia.html">Del pedido en lenguaje natural a la imagen en ECR: plantillas Docker mantenidas con IA</a></h2>
+            <p>Prueba de concepto en la que un asistente de IA edita los Dockerfile y abre pull requests, y GitHub Actions construye, escanea y sube la imagen a Amazon ECR.</p>
+            <a class="card-link" href="imagenes-docker-con-ia.html">Leer artículo</a>
+        </article>
+        <article class="post-card">
+            <p class="article-meta">Diciembre de 2026</p>
+            <h2><a href="migracion-azure-aws.html">Migrar sitios en contenedores de Azure a AWS sin apagar ninguno</a></h2>
+            <p>Lecciones de migrar 180 sitios de Azure a Amazon EKS y ECR: migración por etapas y arquitectura híbrida con bases de datos en OCI, regiones y latencia.</p>
+            <a class="card-link" href="migracion-azure-aws.html">Leer artículo</a>
+        </article>
+        <article class="post-card">
+            <p class="article-meta">Diciembre de 2026</p>
+            <h2><a href="plantillas-docker-cms.html">Plantillas Docker por tipo de sitio: WordPress y Joomla sin reinventar la rueda</a></h2>
+            <p>Cómo organizo plantillas Docker por tipo de CMS para que cada sitio nuevo salga de una base probada, versionada y sin secretos.</p>
+            <a class="card-link" href="plantillas-docker-cms.html">Leer artículo</a>
+        </article>
+        <article class="post-card">
+            <p class="article-meta">Diciembre de 2026</p>
+            <h2><a href="seguridad-contenedores.html">Imágenes sin secretos y parches al día: seguridad práctica en contenedores</a></h2>
+            <p>Prácticas DevSecOps que aplico en plataformas de contenedores: secretos fuera de la imagen, permisos mínimos, escaneo de vulnerabilidades y parchado continuo.</p>
+            <a class="card-link" href="seguridad-contenedores.html">Leer artículo</a>
+        </article>
+    </main>
+
+ </div>
+    <div class="icons">
+        <a href="https://www.instagram.com/alejoc_dev/" target="_blank" rel="noopener noreferrer" class="icon icon--instagram" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+        <a href="https://twitter.com/cortfor" target="_blank" rel="noopener noreferrer" class="icon icon--twitter" aria-label="X"><i class="ri-twitter-line"></i></a>
+        <a href="https://www.linkedin.com/in/alejandro-cortes-0bb35810b/" target="_blank" rel="noopener noreferrer" class="icon icon--linkedin" aria-label="LinkedIn"><i class="ri-linkedin-line"></i></a>
+        <a href="https://github.com/acortes2" target="_blank" rel="noopener noreferrer" class="icon icon--github" aria-label="GitHub"><i class="ri-github-line"></i></a>
+    </div>
+    <div class="btn-float">
+        <a class="wa-float" href="https://wa.link/v6fcn7" target="_blank" rel="noopener noreferrer" aria-label="Escríbeme por WhatsApp"><i class="ri-whatsapp-line" aria-hidden="true"></i></a>
+    </div>
+<footer>
+    <p>© 2026 Alejandro Cortes</p>
+</footer>
+<script src="../js/script.js"></script>
+</body>
+</html>
