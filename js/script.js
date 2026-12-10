@@ -3,7 +3,7 @@ const typed = new Typed('.typed', {
     strings: [
         'Middleware Engineer',
         'DevSecOps',
-        'Cloud: AWS y Azure',
+        'Cloud: AWS, Azure y GCP',
         'Kubernetes y OpenShift'
     ],
 
