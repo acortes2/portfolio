@@ -84,8 +84,8 @@ header {
 }
 
 .logo {
-    max-width: 8rem;
-    filter: drop-shadow(0 0 6px rgba(0, 240, 255, .8));
+    height: 2.4rem;
+    width: auto;
 }
 
 .nav-list {
